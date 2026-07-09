@@ -10,14 +10,16 @@ API REST desenvolvida com **Node.js**, **Express** e **MongoDB Atlas**, seguindo
 - [Sobre o projeto](#-sobre-o-projeto)  
 - [Tecnologias](#-tecnologias)  
 - [Arquitetura](#️-arquitetura)  
+- [Funcionalidades](#️-funcionalidades)  
+- [Estrutura de pastas](#-estrutura-de-pastas)  
 - [Instalação](#️-instalação)  
 - [Configuração](#-configuração)  
 - [Execução](#️-execução)  
-- [Estrutura de pastas](#-estrutura-de-pastas)  
 - [Tratamento de erros](#-tratamento-de-erros)
-- [Rotas](#-rotas)  
+- [Rotas](#-rotas-da-api)  
+- [Filtros e Paginação](#-filtros-e-paginação)  
 - [Variáveis de ambiente](#-variáveis-de-ambiente)  
-- [Melhorias futuras](#-melhorias-futuras)
+- [Boas Práticas](#-boas-práticas-aplicadas)  
 - [Autor](#-autor)  
 - [Licença](#-licença)
 
@@ -50,6 +52,23 @@ O projeto segue uma arquitetura modular, separando responsabilidades entre contr
 - **Config** → `conexão com banco de dados`
 - **App.js** → `configuração principal do Express`
 - **Server.js** → `inicialização do servidor`
+
+---
+
+## ⚙️ Funcionalidades
+
+### Autores
+
+- Cadastrar, atualizar, buscar por ID e deletar autores
+- Retornar todos os autores cadastrados com suporte a paginação dinâmica
+- Encontrar detalhes de um autor específico
+- Edpoint dedicado para listar todos os livros associados a um autor específico (`/autores/:id/livros`)
+
+### Livros
+
+- Cadastrar, atualizar, buscar por ID e deletar livros
+- Retornar a coleção de livros com suporte a paginação dinâmica
+- Endpoint de busca dinâmica (`/livros/busca`) para localizar livros por critérios específicos (como título, editora, etc.)
 
 ---
 
@@ -128,7 +147,7 @@ Exemplo:
 
 - `ErroBase` → classe principal de erro
 - `ErroNaoEncontrado` → erros 404
-- Middlewares de captura global de erros
+- Middleware de captura global de erros
 
 Isso garante respostas padronizadas da API:
 
@@ -141,15 +160,50 @@ Isso garante respostas padronizadas da API:
 
 ---
 
-## ╰┈➤ Rotas
+## ╰┈➤ Rotas da API
 
-> As rotas ainda serão documentadas conforme seus controllers forem enviados.
+### Autores
+
+- `GET /autores`
+- `GET /autores/:id`
+- `GET /autores/:id/livros`
+- `POST /autores`
+- `PUT /autores/:id`
+- `DELETE /autores/:id`
+
+### Livros
+
+- `GET /livros`
+- `GET /livros/busca`
+- `GET /livros/:id`
+- `POST /livros`
+- `PUT /livros/:id`
+- `DELETE /livros/:id`
+
+---
+
+## 🔍 Filtros e Paginação
+
+### Paginação e Ordenação
+
+Disponível em `GET /livros`, `GET /autores` e `GET /livros/busca`
+
+- `limite`: Quantidade de registros por página (Padrão: 3)
+- `pagina`: Número da página desejada (Padrão: 1)
+- `ordenacao`: Campo e ordem de ordenação (Ex: `titulo:1` para crescente ou `titulo:-1` para decrescente)
+
+### Filtros Dinâmicos (Livros)
+
+Disponível em `GET /livros/busca`. Permite combinar os seguintes critérios:
+
+- `titulo`: Busca parcial por termo (Case-insensitive via Regex)
+- `editora`: Busca parcial por termo (Case-insensitive via Regex)
+- `precoMin` / `precoMax`: Filtro por faixa de preço
+
+**Exemplo:**
 
 ```js
-GET    /api/...
-POST   /api/...
-PUT    /api/...
-DELETE /api/...
+GET /livros/busca?titulo=node&precoMin=20&precoMax=80
 ```
 
 ---
@@ -171,15 +225,6 @@ DELETE /api/...
 - Estrutura escalável
 - Uso de variáveis de ambiente
 - Organização modular
-
----
-
-## 🔥 Melhorias futuras
-
-- Documentação com Swagger
-- Autenticação JWT
-- Testes automatizados (Jest)
-- Deploy (Render / Railway / Vercel API)
 
 ---
 

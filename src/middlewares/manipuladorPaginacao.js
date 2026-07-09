@@ -17,8 +17,8 @@ async function paginar(req, res, next) {
     const { busca, message } = req.resultado;
     const resultadoLista = await busca
       .sort({ [campoOrdem]: ordemFloor })
-      .skip((pagina - 1) * limite)
-      .limit(limite);
+      .skip((paginaFloor - 1) * limiteFloor)
+      .limit(limiteFloor);  
     return resultadoLista.length > 0
       ? res.status(200).json(resultadoLista)
       : next(new ErroNaoEncontrado(message));
