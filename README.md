@@ -1,9 +1,9 @@
-# 📚 API REST - Livros e Autores
+# 📚 API REST — Catálogo de Livros e Autores
 
 ![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
 
-API REST desenvolvida com **Node.js**, **Express** e **MongoDB Atlas**, seguindo boas práticas de arquitetura em camadas, separação de responsabilidades e tratamento centralizado de erros.
+API RESTful para gerenciamento de acervos literários, construída com Node.js, Express e MongoDB Atlas seguindo padrões modernos de engenharia de back-end.
 
 ## 📝 Índice
 
@@ -25,9 +25,9 @@ API REST desenvolvida com **Node.js**, **Express** e **MongoDB Atlas**, seguindo
 
 ## 📖 Sobre o Projeto
 
-Esta API foi desenvolvida com foco em aprendizado e prática de desenvolvimento backend moderno, utilizando Express como framework principal e MongoDB Atlas como banco de dados NoSQL.
-
-O projeto segue uma arquitetura modular, separando responsabilidades entre controllers, models, routes, middlewares e configurações.
+- Arquitetura modular em camadas, separando responsabilidades entre controllers, models, routes, middlewares e configurações.
+- Persistência de dados NoSQL em nuvem com MongoDB Atlas e modelagem de entidades relacionadas.
+- Tratamento centralizado de erros, middlewares personalizados e boas práticas de estruturação de APIs.
 
 ---
 
