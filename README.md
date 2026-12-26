@@ -25,9 +25,9 @@ API RESTful para gerenciamento de acervos literários, construída com Node.js, 
 
 ## 📖 Sobre o Projeto
 
-Arquitetura modular em camadas, separando responsabilidades entre controllers, models, routes, middlewares e configurações.
-Persistência de dados NoSQL em nuvem com MongoDB Atlas e modelagem de entidades relacionadas.
-Tratamento centralizado de erros, middlewares personalizados e boas práticas de estruturação de APIs.
+- Projeto desenvolvido com arquitetura modular em camadas, separando responsabilidades entre controllers, models, routes, middlewares e configurações.
+- Persistência de dados NoSQL em nuvem com MongoDB Atlas e modelagem de entidades relacionadas.
+- Tratamento centralizado de erros, middlewares personalizados e boas práticas de estruturação de APIs.
 
 ---
 
